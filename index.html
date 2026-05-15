@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上班如入宫：测测你的职场宫斗人格</title>
+  <style>
+    :root {
+      --red-950: #35070b;
+      --red-900: #510b12;
+      --red-800: #78131b;
+      --red-700: #961d25;
+      --gold-500: #d7aa4a;
+      --gold-300: #f2d58a;
+      --cream: #fff7e7;
+      --cream-2: #f7ead1;
+      --ink: #2d1512;
+      --muted: #7c5b4d;
+      --shadow: 0 18px 46px rgba(21, 2, 5, 0.32);
+      --radius: 18px;
+      --pixel-shadow: 6px 6px 0 rgba(31, 5, 8, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 16% 10%, rgba(242, 213, 138, 0.22) 0 10%, transparent 28%),
+        radial-gradient(circle at 86% 14%, rgba(215, 170, 74, 0.18) 0 11%, transparent 29%),
+        linear-gradient(145deg, var(--red-950), var(--red-800) 54%, #2a0609);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      letter-spacing: 0;
+      image-rendering: pixelated;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(242, 213, 138, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(242, 213, 138, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 80%);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      width: min(100%, 460px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 22px 18px 28px;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      min-height: calc(100vh - 50px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .palace-card {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(242, 213, 138, 0.72);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 247, 231, 0.96)),
+        var(--cream);
+      box-shadow: var(--shadow);
+    }
+
+    .palace-card,
+    .share-card,
+    .feature,
+    .option,
+    .insight {
+      box-shadow: var(--pixel-shadow);
+    }
+
+    .palace-card::before,
+    .palace-card::after {
+      content: "";
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border: 1px solid rgba(215, 170, 74, 0.22);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .palace-card::before {
+      top: -72px;
+      left: -52px;
+    }
+
+    .palace-card::after {
+      right: -60px;
+      bottom: -78px;
+    }
+
+    .home-card {
+      padding: 34px 24px 26px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 5px 13px;
+      border: 1px solid rgba(215, 170, 74, 0.6);
+      border-radius: 999px;
+      color: #7a181f;
+      background: rgba(242, 213, 138, 0.24);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    .title {
+      margin-top: 18px;
+      color: var(--red-900);
+      font-size: clamp(32px, 10vw, 48px);
+      line-height: 1.08;
+      font-weight: 900;
+      text-shadow: 3px 3px 0 rgba(215, 170, 74, 0.3);
+    }
+
+    .title span {
+      display: block;
+      color: #b5852e;
+      font-size: 0.58em;
+      margin-top: 8px;
+    }
+
+    .subtitle {
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .feature {
+      min-height: 72px;
+      padding: 12px 10px;
+      border: 1px solid rgba(120, 19, 27, 0.13);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.56);
+      color: #57322a;
+      font-size: 13px;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn {
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .primary-btn {
+      color: var(--cream);
+      background: linear-gradient(135deg, var(--red-700), #5e0d14);
+      box-shadow: 0 12px 24px rgba(120, 19, 27, 0.28);
+    }
+
+    .secondary-btn {
+      color: var(--red-900);
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      box-shadow: 0 10px 22px rgba(181, 133, 46, 0.25);
+    }
+
+    .ghost-btn {
+      border: 1px solid rgba(120, 19, 27, 0.18);
+      color: var(--red-900);
+      background: rgba(255, 247, 231, 0.7);
+    }
+
+    .primary-btn:active,
+    .secondary-btn:active,
+    .ghost-btn:active,
+    .option:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .quiz-card {
+      padding: 22px 18px 20px;
+    }
+
+    .quiz-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .progress-text {
+      color: var(--red-900);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .progress {
+      width: 100%;
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(120, 19, 27, 0.12);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 12.5%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--red-700), var(--gold-500));
+      transition: width 0.22s ease;
+    }
+
+    .question {
+      position: relative;
+      z-index: 1;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .question-note {
+      position: relative;
+      z-index: 1;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .options {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .option {
+      width: 100%;
+      min-height: 68px;
+      padding: 14px 14px;
+      border: 1px solid rgba(120, 19, 27, 0.14);
+      border-radius: 14px;
+      color: #3d201b;
+      background: rgba(255, 255, 255, 0.68);
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.5;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option strong {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: var(--cream);
+      background: var(--red-700);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .option.selected {
+      border-color: rgba(215, 170, 74, 0.95);
+      background: rgba(242, 213, 138, 0.28);
+      box-shadow: inset 0 0 0 1px rgba(215, 170, 74, 0.38);
+    }
+
+    .quiz-actions {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 10px;
+    }
+
+    .quiz-actions .ghost-btn,
+    .quiz-actions .secondary-btn {
+      min-height: 46px;
+    }
+
+    .ghost-btn:disabled,
+    .secondary-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+      box-shadow: none;
+    }
+
+    .result-wrap {
+      align-items: flex-start;
+      padding: 12px 0;
+    }
+
+    .result-panel {
+      width: 100%;
+    }
+
+    .share-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 620px;
+      padding: 26px 22px 22px;
+      border: 1px solid rgba(242, 213, 138, 0.86);
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 247, 231, 0.94), rgba(247, 234, 209, 0.98)),
+        var(--cream);
+      box-shadow: var(--shadow);
+    }
+
+    .role-visual {
+      display: flex;
+      justify-content: center;
+      margin: 18px 0 12px;
+    }
+
+    .portrait-frame {
+      width: min(72vw, 252px);
+      aspect-ratio: 1;
+      padding: 12px;
+      border: 4px solid var(--portrait-color, var(--red-900));
+      border-radius: 12px;
+      background:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.34) 25%, transparent 25% 50%, rgba(255, 255, 255, 0.34) 50% 75%, transparent 75%),
+        var(--portrait-color, var(--cream-2));
+      background-size: 12px 12px;
+      box-shadow: 8px 8px 0 rgba(54, 7, 11, 0.34);
+    }
+
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      padding: 8px;
+      border: 3px solid rgba(45, 21, 18, 0.88);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 50% 43%, var(--portrait-bg, #f7ead1) 0 56%, transparent 57%),
+        var(--cream-2);
+      background-size: 12px 12px;
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 4px;
+      background: transparent;
+      image-rendering: pixelated;
+    }
+
+    .share-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(120, 19, 27, 0.16);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .share-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -92px;
+      top: -86px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(215, 170, 74, 0.24), transparent 68%);
+      pointer-events: none;
+    }
+
+    .result-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .result-kicker {
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--cream);
+      background: var(--red-800);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .role-name {
+      margin-top: 16px;
+      color: var(--red-900);
+      font-size: 44px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .role-title {
+      margin-top: 10px;
+      color: #b17b21;
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 900;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(215, 170, 74, 0.5);
+      color: #603027;
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .result-copy {
+      margin-top: 22px;
+      color: #3c231e;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .insight-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .insight {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(120, 19, 27, 0.1);
+    }
+
+    .insight b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--red-900);
+      font-size: 14px;
+    }
+
+    .insight span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .share-line {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      color: var(--cream);
+      background: linear-gradient(135deg, var(--red-800), var(--red-950));
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .brand-mark {
+      margin-top: 18px;
+      color: rgba(45, 21, 18, 0.5);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .pixel-note {
+      margin-top: 8px;
+      color: rgba(45, 21, 18, 0.48);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .pixel-mode body {
+      image-rendering: pixelated;
+    }
+
+    body {
+      background:
+        linear-gradient(45deg, rgba(242, 213, 138, 0.08) 25%, transparent 25% 50%, rgba(242, 213, 138, 0.08) 50% 75%, transparent 75%),
+        linear-gradient(145deg, var(--red-950), var(--red-800) 54%, #260509);
+      background-size: 18px 18px, auto;
+    }
+
+    .palace-card,
+    .share-card {
+      border-width: 3px;
+      border-radius: 12px;
+    }
+
+    .eyebrow,
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn,
+    .feature,
+    .option,
+    .tag,
+    .insight,
+    .share-line {
+      border-radius: 8px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn {
+      border: 3px solid rgba(45, 21, 18, 0.7);
+      box-shadow: 5px 5px 0 rgba(45, 21, 18, 0.28);
+    }
+
+    .option strong {
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 rgba(45, 21, 18, 0.22);
+    }
+
+    .progress {
+      height: 13px;
+      border: 2px solid rgba(45, 21, 18, 0.38);
+      border-radius: 4px;
+    }
+
+    .progress-bar {
+      border-radius: 0;
+      background:
+        linear-gradient(45deg, rgba(255, 247, 231, 0.34) 25%, transparent 25% 50%, rgba(255, 247, 231, 0.34) 50% 75%, transparent 75%),
+        linear-gradient(90deg, var(--red-700), var(--gold-500));
+      background-size: 10px 10px, auto;
+    }
+
+    .result-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hint {
+      margin-top: 11px;
+      color: rgba(255, 247, 231, 0.76);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @media (max-width: 360px) {
+      .app {
+        padding-inline: 12px;
+      }
+
+      .home-card,
+      .share-card {
+        padding-inline: 18px;
+      }
+
+      .question {
+        font-size: 20px;
+      }
+
+      .role-name {
+        font-size: 38px;
+      }
+
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section id="homeScreen" class="screen active" aria-labelledby="homeTitle">
+      <div class="palace-card home-card">
+        <div class="eyebrow">职场后宫人格局</div>
+        <h1 id="homeTitle" class="title">上班如入宫<span>测测你的职场宫斗人格</span></h1>
+        <p class="subtitle">你不是在摸鱼，你是在观察局势。开会、背锅、抢资源、赶 KPI，看看你到底是哪位职场宫斗天选之人。</p>
+        <div class="feature-list" aria-label="测试特点">
+          <div class="feature">宫廷风审美<br>现代职场灵魂</div>
+          <div class="feature">8 道情景题<br>不费脑但扎心</div>
+          <div class="feature">6 种角色结果<br>精准拿捏人设</div>
+          <div class="feature">结果卡片<br>适合截图分享</div>
+        </div>
+        <button class="primary-btn" id="startBtn" type="button">开始测试，看看本宫是谁</button>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen" aria-labelledby="questionTitle">
+      <div class="palace-card quiz-card">
+        <div class="quiz-top">
+          <span class="progress-text" id="progressText">第 1 / 8 题</span>
+          <div class="progress" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+        <h2 id="questionTitle" class="question"></h2>
+        <p class="question-note" id="questionNote"></p>
+        <div class="options" id="options"></div>
+        <div class="quiz-actions">
+          <button class="ghost-btn" id="prevBtn" type="button">上一步</button>
+          <button class="secondary-btn" id="nextBtn" type="button" disabled>下一题</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen result-wrap" aria-labelledby="roleName">
+      <div class="result-panel">
+        <article class="share-card" aria-label="测试结果截图卡片">
+          <div class="result-content">
+            <div class="result-kicker">你的职场后宫身份</div>
+            <div class="role-visual">
+              <div class="portrait-frame" id="portraitFrame">
+                <div class="portrait-inner" id="portraitInner">
+                  <img id="roleAvatar" alt="" src="">
+                </div>
+              </div>
+            </div>
+            <h2 id="roleName" class="role-name"></h2>
+            <p id="roleTitle" class="role-title"></p>
+            <div class="tags" id="roleTags"></div>
+            <p id="roleDesc" class="result-copy"></p>
+            <div class="insight-grid">
+              <div class="insight">
+                <b>职场优势</b>
+                <span id="roleStrength"></span>
+              </div>
+              <div class="insight">
+                <b>温馨提醒</b>
+                <span id="roleAdvice"></span>
+              </div>
+            </div>
+            <p id="shareLine" class="share-line"></p>
+            <p id="pixelNote" class="pixel-note"></p>
+            <div class="brand-mark">上班如入宫：测测你的职场宫斗人格</div>
+          </div>
+        </article>
+        <div class="result-actions">
+          <button class="primary-btn" id="restartBtn" type="button">重新入宫测一次</button>
+        </div>
+        <p class="hint">长按或使用系统截图，发小红书刚刚好。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const roles = {
+      zhenhuan: {
+        name: "甄嬛",
+        title: "成长型大女主，先苟住再开大",
+        tags: ["能忍能打", "复盘高手", "后期爆发"],
+        desc: "你刚进项目时可能温温柔柔，一旦经历几轮需求反复和会议拉扯，立刻完成职场觉醒。别人以为你在沉默，其实你已经把 KPI 走向、资源站位和老板情绪全盘完了。",
+        strength: "抗压、学习快、会复盘，越复杂的局越能逼出你的隐藏战斗力。",
+        advice: "别把所有成长都建立在硬扛上，偶尔主动要资源，少走几集虐心剧情。",
+        share: "我的职场人设是甄嬛：不是变了，是终于看懂 OA 流程了。"
+      },
+      huafei: {
+        name: "华妃",
+        title: "高能执行派，气场自带会议纪要",
+        tags: ["不爱废话", "战斗力强", "效率至上"],
+        desc: "你讨厌无效沟通，更讨厌一句“大家再想想”。任务来了就干，问题来了就怼，气场强到连待办事项都自动排队。你的出现，经常让项目从拖延症瞬间进入冲刺期。",
+        strength: "决策快、推进狠、能镇场，适合处理烂摊子和高压节点。",
+        advice: "锋芒是你的武器，也要留一点台阶给队友，毕竟项目不是独角戏。",
+        share: "我的职场人设是华妃：本宫不加班，本宫只是亲自整顿进度。"
+      },
+      meizhuang: {
+        name: "沈眉庄",
+        title: "稳定靠谱型，体面打工第一名",
+        tags: ["情绪稳定", "专业可信", "边界清晰"],
+        desc: "你是团队里的定海神针，输出稳定、审美在线、说话有分寸。别人还在群里激情开麦，你已经把方案整理成三版可选，顺手把风险也标红了。",
+        strength: "靠谱、细致、有原则，能让合作方和领导同时感到安心。",
+        advice: "别总把体面放在第一位，该争取的时候就争取，你值得更大的桌子。",
+        share: "我的职场人设是沈眉庄：会议上很温柔，交付物很有杀伤力。"
+      },
+      anlingrong: {
+        name: "安陵容",
+        title: "敏感细节型，显微镜级职场观察员",
+        tags: ["感知敏锐", "细节控", "容易内耗"],
+        desc: "你能从老板一个句号里读出风向，也能从同事一句“辛苦啦”里听出八百层语气。你不是想太多，你是信息雷达开得太满，连空气里的需求变更都能闻到。",
+        strength: "观察力强、共情细、能提前发现很多别人忽略的小问题。",
+        advice: "别让脑内弹幕接管人生。事实没出现前，先别替焦虑写周报。",
+        share: "我的职场人设是安陵容：不是玻璃心，是我连 PPT 留白都能看出情绪。"
+      },
+      queen: {
+        name: "皇后",
+        title: "规则掌控型，流程治理天花板",
+        tags: ["擅长布局", "流程意识", "稳坐中台"],
+        desc: "你不一定声音最大，但你最会搭规则、排优先级、控风险。别人盯着今天的会，你已经看到季度复盘；别人抢一页 PPT，你在思考整个组织架构。",
+        strength: "全局观强、秩序感好、能把混乱问题拆成可执行流程。",
+        advice: "掌控感很香，但别把所有变量都当风险，有些灵感就长在不确定里。",
+        share: "我的职场人设是皇后：我不宫斗，我只是把权限和流程理顺了。"
+      },
+      supeisheng: {
+        name: "苏培盛",
+        title: "职场润滑剂，递台阶也递方案",
+        tags: ["情商在线", "会接话", "全局补位"],
+        desc: "你很懂场面，也很懂人。领导话说一半，你能补全重点；同事快下不来台，你能优雅递梯子。你不是没有锋芒，只是知道什么时候该发光，什么时候该把灯打开。",
+        strength: "沟通强、协调稳、会保全局面，是团队里很珍贵的连接器。",
+        advice: "照顾所有人的感受之前，也记得把自己的需求放进日程表。",
+        share: "我的职场人设是苏培盛：主打一个会办事，也会保护自己的下班时间。"
+      }
+    };
+
+    const priority = ["zhenhuan", "huafei", "meizhuang", "queen", "supeisheng", "anlingrong"];
+
+    const portraitStyles = {
+      zhenhuan: {
+        bg: "#b9a0d3",
+        color: "#76509b",
+        robe: "#7d5aa6",
+        trim: "#f0d78c",
+        jewel: "#8b55b2",
+        mood: "智慧隐忍，善于谋略，后期气场强大",
+        palette: "紫色：高贵、神秘"
+      },
+      huafei: {
+        bg: "#a12024",
+        color: "#a31820",
+        robe: "#b23a25",
+        trim: "#f2c35a",
+        jewel: "#d74732",
+        mood: "嚣张跋扈，得宠跋扈，飞扬跋扈",
+        palette: "红色：金尊玉贵、张扬"
+      },
+      meizhuang: {
+        bg: "#efa1c3",
+        color: "#c95f8f",
+        robe: "#f0a9c7",
+        trim: "#ffffff",
+        jewel: "#e878a8",
+        mood: "温婉端庄，善良大气，心思通透",
+        palette: "粉色：温柔、端庄"
+      },
+      anlingrong: {
+        bg: "#7ea4c8",
+        color: "#5f86aa",
+        robe: "#9c86c4",
+        trim: "#dfeaff",
+        jewel: "#6d99bd",
+        mood: "敏感自卑，心思细腻，后期黑化",
+        palette: "青紫色：哀怨、孤寂"
+      },
+      queen: {
+        bg: "#d5aa35",
+        color: "#bd8a20",
+        robe: "#25211f",
+        trim: "#e2bd4c",
+        jewel: "#b88d16",
+        mood: "心狠手辣，城府极深，表面端庄",
+        palette: "黄色：皇权、威严"
+      },
+      supeisheng: {
+        bg: "#78899a",
+        color: "#31495f",
+        robe: "#173653",
+        trim: "#c08a36",
+        jewel: "#c64b2f",
+        mood: "忠心谨慎，老谋深算，善于察言观色",
+        palette: "深蓝色：沉稳、内敛"
+      }
+    };
+
+    function avatarSvg(roleKey) {
+      const style = portraitStyles[roleKey];
+      const svgNs = "http" + "://www.w3.org/2000/svg";
+      const isSu = roleKey === "supeisheng";
+      const isQueen = roleKey === "queen";
+      const hasFlowers = roleKey === "meizhuang" || roleKey === "anlingrong";
+      const crownColor = isQueen ? "#1c1716" : style.trim;
+      const hat = isSu
+        ? `<rect x="42" y="30" width="76" height="16" fill="#b6321e"/><rect x="34" y="44" width="92" height="10" fill="#7d1e16"/><rect x="76" y="20" width="12" height="10" fill="#d9a33c"/>`
+        : `<rect x="44" y="26" width="72" height="12" fill="${crownColor}"/><rect x="52" y="16" width="12" height="20" fill="${style.trim}"/><rect x="76" y="10" width="12" height="24" fill="${style.trim}"/><rect x="100" y="16" width="12" height="20" fill="${style.trim}"/><rect x="74" y="26" width="16" height="16" fill="${style.jewel}"/>`;
+      const flowers = hasFlowers
+        ? `<rect x="36" y="32" width="12" height="12" fill="${style.jewel}"/><rect x="112" y="32" width="12" height="12" fill="${style.jewel}"/><rect x="40" y="36" width="4" height="4" fill="#fff7e7"/><rect x="116" y="36" width="4" height="4" fill="#fff7e7"/>`
+        : "";
+      const face = isSu
+        ? `<rect x="56" y="58" width="52" height="52" fill="#e7b18d"/><rect x="48" y="60" width="10" height="42" fill="#151515"/><rect x="104" y="60" width="10" height="42" fill="#151515"/><rect x="66" y="78" width="8" height="5" fill="#171312"/><rect x="94" y="78" width="8" height="5" fill="#171312"/><rect x="78" y="94" width="22" height="4" fill="#8b3a2e"/><rect x="72" y="104" width="28" height="8" fill="#1b1b1b"/>`
+        : `<rect x="54" y="52" width="56" height="58" fill="#ffd3b7"/><rect x="46" y="54" width="12" height="48" fill="#141414"/><rect x="106" y="54" width="12" height="48" fill="#141414"/><rect x="65" y="76" width="10" height="4" fill="#151515"/><rect x="92" y="76" width="10" height="4" fill="#151515"/><rect x="80" y="88" width="6" height="8" fill="#d88973"/><rect x="75" y="101" width="18" height="4" fill="#b3262f"/>`;
+      const robe = isSu
+        ? `<rect x="34" y="112" width="92" height="36" fill="${style.robe}"/><rect x="64" y="112" width="36" height="36" fill="#0e2538"/><rect x="44" y="120" width="72" height="6" fill="${style.trim}"/>`
+        : `<rect x="32" y="114" width="96" height="34" fill="${style.robe}"/><rect x="60" y="108" width="40" height="40" fill="#fff7e7"/><rect x="36" y="122" width="88" height="8" fill="${style.trim}"/><rect x="46" y="132" width="68" height="8" fill="rgba(0,0,0,0.16)"/>`;
+      const svg = `<svg xmlns="${svgNs}" viewBox="0 0 160 160" shape-rendering="crispEdges">
+        <rect width="160" height="160" fill="transparent"/>
+        <rect x="20" y="28" width="120" height="102" fill="${style.bg}"/>
+        <rect x="32" y="36" width="96" height="88" fill="rgba(255,255,255,0.13)"/>
+        <rect x="36" y="118" width="88" height="8" fill="rgba(45,21,18,0.16)"/>
+        ${hat}${flowers}
+        <rect x="46" y="42" width="68" height="24" fill="#151515"/>
+        <rect x="58" y="34" width="44" height="18" fill="#0f0f0f"/>
+        ${face}${robe}
+        <rect x="28" y="146" width="104" height="6" fill="#2d1512"/>
+      </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    const questions = [
+      {
+        title: "老板临时把明早汇报丢给你，你第一反应是？",
+        note: "深夜的需求变更，总能照出真实职场人格。",
+        options: [
+          { text: "先稳住情绪，拆目标、找资料，明早给他一个体面震撼。", scores: { zhenhuan: 2, meizhuang: 1 } },
+          { text: "直接问清楚要什么、谁拍板、几点定稿，别让无效沟通偷我寿命。", scores: { huafei: 2, queen: 1 } },
+          { text: "默默观察老板语气和群里反应，先判断这锅到底有多烫。", scores: { anlingrong: 2, supeisheng: 1 } },
+          { text: "快速拉齐相关人，定模板、定口径、定截止时间。", scores: { queen: 2, supeisheng: 1 } }
+        ]
+      },
+      {
+        title: "会议上同事把你的方案说成了自己的，你会？",
+        note: "职场不是不能忍，是要知道忍到哪一集。",
+        options: [
+          { text: "微笑补充：“我上次那版里还有两个数据，也一起看下。”", scores: { zhenhuan: 2, meizhuang: 1 } },
+          { text: "当场点名来源，温度不高，但每个字都有压迫感。", scores: { huafei: 2, queen: 1 } },
+          { text: "先记下来，会后单独沟通，避免场面炸成烟花。", scores: { supeisheng: 2, meizhuang: 1 } },
+          { text: "表面安静，内心开始复盘他最近是不是一直这样。", scores: { anlingrong: 2, zhenhuan: 1 } }
+        ]
+      },
+      {
+        title: "你最受不了哪种职场场景？",
+        note: "讨厌什么，往往暴露你守护什么。",
+        options: [
+          { text: "事情没想清楚就开干，最后全员返工。", scores: { queen: 2, meizhuang: 1 } },
+          { text: "开会半小时，结论是下次再议。", scores: { huafei: 2, supeisheng: 1 } },
+          { text: "别人一句无心的话，我却能琢磨到凌晨两点。", scores: { anlingrong: 2, zhenhuan: 1 } },
+          { text: "自己辛苦做了很多，但没人看见，也没人说一句准话。", scores: { zhenhuan: 2, anlingrong: 1 } }
+        ]
+      },
+      {
+        title: "项目突然翻车，大家都在找原因，你通常会？",
+        note: "危机一来，谁是主心骨一眼就看出来。",
+        options: [
+          { text: "先把责任边界和修复路径列清楚，别让混乱继续扩散。", scores: { queen: 2, meizhuang: 1 } },
+          { text: "直接冲到最关键的问题上，先救火，再复盘。", scores: { huafei: 2, zhenhuan: 1 } },
+          { text: "稳定群里情绪，帮大家把话翻译成人能听懂的版本。", scores: { supeisheng: 2, meizhuang: 1 } },
+          { text: "回想所有细节，努力找出那个一开始就不对劲的信号。", scores: { anlingrong: 2, queen: 1 } }
+        ]
+      },
+      {
+        title: "面对一个很难搞的跨部门同事，你的策略是？",
+        note: "跨部门协作，本质是大型宫廷外交。",
+        options: [
+          { text: "先投其所需，建立信任，关键时刻再亮底牌。", scores: { zhenhuan: 2, supeisheng: 1 } },
+          { text: "把目标、责任、时间点写清楚，走流程，少拉扯。", scores: { queen: 2, meizhuang: 1 } },
+          { text: "能当面说清就不绕弯，主打一个快刀斩乱麻。", scores: { huafei: 2, queen: 1 } },
+          { text: "先观察他的雷区和偏好，找到最不费力的沟通入口。", scores: { anlingrong: 2, supeisheng: 1 } }
+        ]
+      },
+      {
+        title: "领导夸了别人没夸你，你会怎么消化？",
+        note: "成年人上班，情绪管理也是一门硬技能。",
+        options: [
+          { text: "有点失落，但会把作品打磨到下一次绕不开我。", scores: { zhenhuan: 2, anlingrong: 1 } },
+          { text: "看事实和结果，只要交付专业，我心里有数。", scores: { meizhuang: 2, queen: 1 } },
+          { text: "直接找机会展示成果，别让努力藏在文件夹深处。", scores: { huafei: 2, zhenhuan: 1 } },
+          { text: "帮场面接住，同时悄悄判断领导真正看重什么。", scores: { supeisheng: 2, anlingrong: 1 } }
+        ]
+      },
+      {
+        title: "如果你负责一个新项目，你最先做什么？",
+        note: "项目启动的姿势，决定后面少掉多少头发。",
+        options: [
+          { text: "定目标、定角色、定节奏，先把棋盘摆好。", scores: { queen: 2, meizhuang: 1 } },
+          { text: "先冲 MVP，边跑边修，不让项目死在准备会上。", scores: { huafei: 2, zhenhuan: 1 } },
+          { text: "研究用户、老板、合作方的真实需求，找到破局点。", scores: { zhenhuan: 2, anlingrong: 1 } },
+          { text: "把相关人都约齐，先让信息流动起来。", scores: { supeisheng: 2, queen: 1 } }
+        ]
+      },
+      {
+        title: "你的理想职场状态更像哪一种？",
+        note: "最后一题，给你的上班人格盖个章。",
+        options: [
+          { text: "一路升级，最后用实力拿回主动权。", scores: { zhenhuan: 2, huafei: 1 } },
+          { text: "高效直接，少一点废话，多一点结果。", scores: { huafei: 2, queen: 1 } },
+          { text: "专业稳定，体面生活，准点下班也很高级。", scores: { meizhuang: 2, supeisheng: 1 } },
+          { text: "信息清楚、边界清楚、大家都别突然发疯。", scores: { queen: 2, anlingrong: 1 } }
+        ]
+      }
+    ];
+
+    const homeScreen = document.getElementById("homeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const startBtn = document.getElementById("startBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+    const questionTitle = document.getElementById("questionTitle");
+    const questionNote = document.getElementById("questionNote");
+    const optionsEl = document.getElementById("options");
+
+    let currentQuestion = 0;
+    let answers = [];
+    let autoNextTimer = null;
+
+    function showScreen(screen) {
+      [homeScreen, quizScreen, resultScreen].forEach((item) => item.classList.remove("active"));
+      screen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      answers = [];
+      renderQuestion();
+      showScreen(quizScreen);
+    }
+
+    function renderQuestion() {
+      const question = questions[currentQuestion];
+      const selectedIndex = answers[currentQuestion];
+      progressText.textContent = `第 ${currentQuestion + 1} / ${questions.length} 题`;
+      progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+      questionTitle.textContent = question.title;
+      questionNote.textContent = question.note;
+      prevBtn.disabled = currentQuestion === 0;
+      nextBtn.disabled = selectedIndex === undefined;
+      nextBtn.textContent = currentQuestion === questions.length - 1 ? "查看结果" : "下一题";
+
+      optionsEl.innerHTML = "";
+      question.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.className = `option${selectedIndex === index ? " selected" : ""}`;
+        btn.type = "button";
+        btn.innerHTML = `<strong>${String.fromCharCode(65 + index)}</strong><span>${option.text}</span>`;
+        btn.addEventListener("click", () => selectOption(index));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(index) {
+      clearTimeout(autoNextTimer);
+      answers[currentQuestion] = index;
+      renderQuestion();
+      autoNextTimer = setTimeout(goNext, 360);
+    }
+
+    function goPrev() {
+      if (currentQuestion > 0) {
+        currentQuestion -= 1;
+        renderQuestion();
+      }
+    }
+
+    function goNext() {
+      if (answers[currentQuestion] === undefined) return;
+
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion += 1;
+        renderQuestion();
+      } else {
+        renderResult();
+        showScreen(resultScreen);
+      }
+    }
+
+    function calculateRole() {
+      const scores = Object.keys(roles).reduce((acc, role) => {
+        acc[role] = 0;
+        return acc;
+      }, {});
+
+      answers.forEach((answerIndex, questionIndex) => {
+        const optionScores = questions[questionIndex].options[answerIndex].scores;
+        Object.entries(optionScores).forEach(([role, value]) => {
+          scores[role] += value;
+        });
+      });
+
+      return priority.reduce((winner, role) => {
+        if (!winner || scores[role] > scores[winner]) return role;
+        return winner;
+      }, "");
+    }
+
+    function renderResult() {
+      const roleKey = calculateRole();
+      const role = roles[roleKey];
+      document.getElementById("roleName").textContent = role.name;
+      document.getElementById("roleTitle").textContent = role.title;
+      document.getElementById("roleDesc").textContent = role.desc;
+      document.getElementById("roleStrength").textContent = role.strength;
+      document.getElementById("roleAdvice").textContent = role.advice;
+      document.getElementById("shareLine").textContent = role.share;
+      document.getElementById("pixelNote").textContent = `对应图片人物：${role.name}｜${portraitStyles[roleKey].mood}｜${portraitStyles[roleKey].palette}`;
+
+      const avatar = document.getElementById("roleAvatar");
+      const frame = document.getElementById("portraitFrame");
+      const inner = document.getElementById("portraitInner");
+      frame.style.setProperty("--portrait-color", portraitStyles[roleKey].color);
+      inner.style.setProperty("--portrait-bg", portraitStyles[roleKey].bg);
+      avatar.src = avatarSvg(roleKey);
+      avatar.alt = `${role.name}像素风人物头像`;
+
+      const tagsEl = document.getElementById("roleTags");
+      tagsEl.innerHTML = "";
+      role.tags.forEach((tag) => {
+        const tagEl = document.createElement("span");
+        tagEl.className = "tag";
+        tagEl.textContent = tag;
+        tagsEl.appendChild(tagEl);
+      });
+    }
+
+    function restart() {
+      clearTimeout(autoNextTimer);
+      currentQuestion = 0;
+      answers = [];
+      showScreen(homeScreen);
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    prevBtn.addEventListener("click", goPrev);
+    nextBtn.addEventListener("click", goNext);
+    restartBtn.addEventListener("click", restart);
+  </script>
+</body>
+</html>
